@@ -115,7 +115,7 @@ in
   # };
   # services.xserver.displayManager.gdm.enable = true;
   services.displayManager.gdm.autoSuspend = false;
-  services.desktopManager.plasma6.enable = lib.mkForce true;
+  # services.desktopManager.plasma6.enable = lib.mkForce true;
   # services.xserver.desktopManager.gnome.enable = true;
   systemd.targets.sleep.enable = true;
   systemd.targets.suspend.enable = true;
@@ -134,7 +134,7 @@ in
   # };
   # services.libinput.enable = true;
 
-  lollypops.deployment.group = "Personal";
+  # lollypops.deployment.group = "Personal";
 
   stylix.enable = true;
 }

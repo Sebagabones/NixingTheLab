@@ -34,7 +34,7 @@ in
       topPrefixes = [ "exec_once" ];
       # extraConfig = "exec-once=${pkgs.swaybg}/bin/swaybg -c 11111b ";
       extraConfig = ''
-        exec_once=${pkgs.swaybg}/bin/swaybg -c ${config.lib.stylix.colors.base00}
+        exec_once=${lib.getExe pkgs.swaybg} -c ${config.lib.stylix.colors.base00}
         exec_once=noctalia
       '';
 

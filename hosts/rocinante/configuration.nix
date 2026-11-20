@@ -205,10 +205,10 @@ in
   security.polkit.enable = true;
   services.dbus.enable = true;
 
-  lollypops.deployment = {
-    group = "Servers";
-    ssh.opts = [ " -p ${toString sshPort}" ];
-  };
+  # lollypops.deployment = {
+  #   group = "Servers";
+  #   ssh.opts = [ " -p ${toString sshPort}" ];
+  # };
 
   stylix.enable = true;
 }

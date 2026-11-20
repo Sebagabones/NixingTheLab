@@ -9,7 +9,7 @@
 {
 
   imports = [
-    inputs.lollypops.nixosModules.default
+    # inputs.lollypops.nixosModules.default
     inputs.catppuccin.nixosModules.catppuccin
     inputs.agenix.nixosModules.default
     inputs.agenix-rekey.nixosModules.default
@@ -28,15 +28,15 @@
   };
   # Lollypops
   # Generate lollypops deployment configurations for all hosts
-  lollypops.deployment = {
-    config-dir = "/var/src/lollypops";
-    deploy-method = "copy";
-    ssh = {
-      host = "${config.networking.hostName}";
-      user = lib.mkDefault "root";
-    };
-    sudo.enable = false;
-  };
+  # lollypops.deployment = {
+  #   config-dir = "/var/src/lollypops";
+  #   deploy-method = "copy";
+  #   ssh = {
+  #     host = "${config.networking.hostName}";
+  #     user = lib.mkDefault "root";
+  #   };
+  #   sudo.enable = false;
+  # };
 
   # Hostname
   networking.hosts = {
@@ -57,6 +57,7 @@
       experimental-features = [
         "nix-command"
         "flakes"
+        "pipe-operators"
       ];
       trusted-users = [
         "root"
@@ -264,17 +265,17 @@
   };
 
   # Lollypops
-  systemd.tmpfiles.settings = {
-    "lollipops" = {
-      "/var/src/lollypops" = {
-        d = {
-          group = "root";
-          mode = "0755";
-          user = "root";
-        };
-      };
-    };
-  };
+  # systemd.tmpfiles.settings = {
+  #   "lollipops" = {
+  #     "/var/src/lollypops" = {
+  #       d = {
+  #         group = "root";
+  #         mode = "0755";
+  #         user = "root";
+  #       };
+  #     };
+  #   };
+  # };
 
   home-manager = {
     backupFileExtension = "backup";

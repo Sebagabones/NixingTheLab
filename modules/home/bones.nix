@@ -52,7 +52,7 @@
       with python-pkgs;
       [
         pygments
-
+        pyserial
         sympy
         git
         numpy

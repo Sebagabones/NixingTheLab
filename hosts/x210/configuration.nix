@@ -184,7 +184,7 @@
   #   };
   # };
 
-  lollypops.deployment.group = "Personal";
+  # lollypops.deployment.group = "Personal";
   hardware.cpu.intel.npu.enable = true;
   hardware.wirelessRegulatoryDatabase = true;
   hardware.cpu.intel.updateMicrocode = true;

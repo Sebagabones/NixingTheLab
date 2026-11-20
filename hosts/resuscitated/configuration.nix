@@ -72,7 +72,7 @@
   #   };
   # };
 
-  lollypops.deployment.group = "Personal";
+  # lollypops.deployment.group = "Personal";
   hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
   stylix.enable = true;
 }

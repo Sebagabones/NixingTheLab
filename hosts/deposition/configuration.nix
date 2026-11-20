@@ -140,10 +140,10 @@
   security.polkit.enable = true;
   services.dbus.enable = true;
 
-  lollypops.deployment = {
-    group = "Servers";
-    ssh.opts = [ " -p 5876" ];
-  };
+  # lollypops.deployment = {
+  #   group = "Servers";
+  #   ssh.opts = [ " -p 5876" ];
+  # };
 
   stylix.enable = true;
   services.moonraker = {

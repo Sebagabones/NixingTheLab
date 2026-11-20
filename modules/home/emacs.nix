@@ -262,7 +262,7 @@ in
   # };
 
   home.packages = with pkgs; [
-    perSystem.self.cool-rdf-cli
+    # perSystem.self.cool-rdf-cli
     tex
     delta
     aspell
@@ -318,8 +318,8 @@ in
 
     #lean4
     #leanPackages.Cli
-    swi-prolog-gui
-    scryer-prolog
+    # swi-prolog-gui
+    # scryer-prolog
     # The following is requried, but is currently in ./bones.nix
     # (python3.withPackages (python-pkgs:
     # with python-pkgs; [
