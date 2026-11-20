@@ -15,6 +15,7 @@
   environment.systemPackages = with pkgs; [
     # pinentry-gnome3
     nextdns
+    openttd
   ];
   nix.settings = {
     extra-substituters = [ "https://noctalia.cachix.org" ];
