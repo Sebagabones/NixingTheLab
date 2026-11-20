@@ -80,6 +80,7 @@ in
     swraid = {
       enable = true;
       mdadmConf = ''
+        MAILADDR=TODO@SetThisUp
         HOMEHOST ${config.networking.hostName}
       '';
     };
@@ -173,7 +174,7 @@ in
     gpu-burn
     nvitop
     nvtopPackages.nvidia
-    xmrig-cuda
+
   ];
 
   # Networking

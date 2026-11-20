@@ -2,11 +2,13 @@
   pkgs,
   inputs,
   config,
+  flake,
   ...
 }:
 {
   imports = [
     inputs.mangowm.nixosModules.mango
+    flake.nixosModules.sway
     inputs.xremap-flake.nixosModules.default
     ./theming.nix
   ];
@@ -73,6 +75,7 @@
     rtkit.enable = true;
     polkit.enable = true;
     pam.services.login.enableGnomeKeyring = true;
+
   };
 
   i18n.defaultLocale = "en_AU.UTF-8";

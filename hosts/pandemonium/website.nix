@@ -22,7 +22,7 @@ in
   };
 
   imports = [
-    inputs.thymis.nixosModules.thymis-controller
+    # inputs.thymis.nixosModules.thymis-controller
   ];
 
   #   nix = {
@@ -67,7 +67,7 @@ in
       "${domain}" = {
         extraDomainNames = [
           "cache.${domain}"
-          "thymis-testing.${domain}"
+          # "thymis-testing.${domain}"
         ];
       };
     };
@@ -91,51 +91,12 @@ in
         "mahoosively.gay"
         "api.mahoosively.gay"
         "cache.mahoosively.gay"
-        "thymis-testing.mahoosively.gay" # TODO: remove once youve tested this out lol
+        # "thymis-testing.mahoosively.gay" # TODO: remove once youve tested this out lol
         "lab.mahoosively.gay"
         "www.mahoosively.gay"
       ];
       passwordFile = config.age.secrets.ddclient.path;
     };
-
-    thymis-controller = {
-      enable = true;
-      system-binfmt-aarch64-enable = true; # Enables emulation of aarch64 binaries
-      system-binfmt-x86_64-enable = false; # Enables emulation of x86_64 binaries
-      # recommended-nix-gc-settings-enable = true; # Enables recommended Nix garbage collection settings
-      project-path = "/var/lib/thymisfr"; # Directory for the project
-      base-url = "https://thymis-testing.mahoosively.gay/"; # Base URL of the controller
-      agent-access-url = "https://thymis-testing.mahoosively.gay/"; # URL for agents to access the controller
-      auth-basic = true; # Enable basic authentication
-      auth-basic-username = "admin"; # Username for basic authentication
-      # auth-basic-password-file = config.age.secrets.thymis.path; # File containing the password for basic authentication
-      auth-basic-password-file = "/var/lib/thymis/auth-basic-password";
-      listen-host = "0.0.0.0"; # Host on which the controller listens for incoming connections
-      listen-port = 8000; # Port on which the controller listens for incoming connections
-      nginx-vhost-enable = true; # Whether to enable the Nginx virtual host
-      nginx-vhost-name = "thymis-testing.${domain}"; # Name of the Nginx virtual host
-    };
-
-    # caddy = {
-    #   enable = true;
-    #   virtualHosts.domain.extraConfig = ''
-    #     :443 {
-    #         root *
-    #         encode gzip
-    #         file_server {
-    #             hide .git
-    #         }
-
-    #             log {
-    #             output file /var/log/caddy/my-static-site.log
-    #         }
-
-    #             header {
-    #             ?Cache-Control "max-age=1800"
-    #         }
-    #     }
-    #   '';
-    # };
 
     nginx = {
       enable = true;
@@ -174,7 +135,6 @@ in
         "cache.${domain}" = {
           enableACME = true;
           forceSSL = true;
-          # useACMEHost = domain;
 
           locations."/".extraConfig = ''
             proxy_pass http://127.0.0.1:5000;
@@ -187,11 +147,6 @@ in
           '';
         };
 
-        "thymis-testing.${domain}" = {
-          serverName = "thymis-testing.${domain}";
-          useACMEHost = domain; # Enable ACME for automatic SSL certificate management
-          forceSSL = true; # Force SSL for the virtual host
-        };
       };
     };
   };

@@ -160,6 +160,7 @@
       settings =
         let
           domain = "lab.mahoosively.gay";
+          lab_domain = "lab.${domain}";
         in
         {
           "*" = {
@@ -183,11 +184,11 @@
             port = 8909;
           };
           insanity = {
-            hostname = "insanity.${domain}";
+            hostname = "insanity.${lab_domain}";
             port = 22;
           };
           deposition = {
-            hostname = "deposition.${domain}";
+            hostname = "deposition.${lab_domain}";
             port = 5876;
           };
           ucc = {

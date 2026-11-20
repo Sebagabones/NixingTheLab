@@ -100,11 +100,11 @@ in
           "id:10,layout_name:scroller"
         ];
 
-        switchbind = [
-          # "HandleLidSwitch=ignore"
-          "fold,spawn,${lock-screen}"
-          # "unfold,spawn,${unlock-screen}"
-        ];
+        # switchbind = [
+        #   # "HandleLidSwitch=ignore"
+        #   "fold,spawn,${lock-screen}"
+        #   # "unfold,spawn,${unlock-screen}"
+        # ];
 
         # circle_layout = "dwindle,monocle,floating";
 
@@ -170,6 +170,7 @@ in
           "NONE,Print,spawn_shell,wayfreeze --hide-cursor & PID=$!; sleep 0.1; grim -g \"$(slurp)\" /tmp/shot.png; kill \"$PID\"; swappy -f /tmp/shot.png"
 
           "SUPER,Print,spawn,noctalia msg plugin alexander/screen-toolkit:service all toggle"
+
           # "NONE,Print,spawn,noctalia-shell ipc call plugin:screen-toolkit annotate"
           # "SUPER,Print,spawn,noctalia-shell ipc call plugin:screen-toolkit toggle"
 

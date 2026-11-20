@@ -1,6 +1,8 @@
 { config, pkgs, ... }:
 let
+  # domain = import ./domain.nix;
   domain = import ./domain.nix;
+  # domain = "mahoosively.gay";
   sso_domain = "sso.${domain}";
   inherit (config.security.acme.certs."${sso_domain}") directory;
 in
@@ -27,7 +29,6 @@ in
   security.acme.certs."${sso_domain}" = {
     domain = "${sso_domain}";
     webroot = "/var/lib/acme/${sso_domain}/acme-challenge/";
-    extraDomainNames = [ "auth.${domain}" ];
     group = "sso";
     reloadServices = [
       "nginx.service"
@@ -41,7 +42,7 @@ in
   ];
 
   services.kanidm = {
-    package = pkgs.kanidmWithSecretProvisioning_1_11;
+    package = pkgs.kanidmWithSecretProvisioning_1_12;
 
     client = {
       enable = true;

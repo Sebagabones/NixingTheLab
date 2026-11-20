@@ -84,6 +84,9 @@
         "aarch64-linux"
       ];
       nixpkgs.config.allowUnfree = true;
+      nixpkgs.config.permittedInsecurePackages = [
+        "python3.14-pybars3-0.9.7"
+      ];
       nixpkgs.overlays = [
         inputs.agenix-rekey.overlays.default
         inputs.emacs.overlays.default

@@ -17,6 +17,7 @@
     # flake.homeModules.miracle-wm
     ./theming.nix
     flake.homeModules.spotify
+    flake.homeModules.sway
     inputs.nixcord.homeModules.nixcord
     flake.homeModules.emacs
     inputs.xremap-flake.homeManagerModules.default
@@ -827,34 +828,34 @@
     };
     # gtk4.theme = null;
   };
-  programs.nixcord = {
-    enable = true; # Enable Nixcord (It also installs Discord)
-    vesktop.enable = true; # Vesktop
-    # vencord.enable = true;
-    # dorion.enable = true; # Dorion
-    # quickCss = "some CSS"; # quickCSS file
-    config = {
-      transparent = true;
-      useQuickCss = true; # use out quickCSS
-      # themeLinks = [
-      #   # or use an online theme
-      #   "https://catppuccin.github.io/discord/dist/catppuccin-mocha-mauve.theme.css"
+  # programs.nixcord = {
+  #   enable = true; # Enable Nixcord (It also installs Discord)
+  #   vesktop.enable = true; # Vesktop
+  #   # vencord.enable = true;
+  #   # dorion.enable = true; # Dorion
+  #   # quickCss = "some CSS"; # quickCSS file
+  #   config = {
+  #     transparent = true;
+  #     useQuickCss = true; # use out quickCSS
+  #     # themeLinks = [
+  #     #   # or use an online theme
+  #     #   "https://catppuccin.github.io/discord/dist/catppuccin-mocha-mauve.theme.css"
 
-      #      ];
-      frameless = true; # Set some Vencord options
-      plugins = {
-        userMessagesPronouns = {
-          enable = true;
-        };
+  #       #      ];
+  #     frameless = true; # Set some Vencord options
+  #     plugins = {
+  #       userMessagesPronouns = {
+  #         enable = true;
+  #       };
 
-        #   hideAttachments.enable = true; # Enable a Vencord plugin
-        #   # ignoreActivities = { # Enable a plugin and set some options
-        #   #   enable = true;
-        #   #   ignorePlaying = true;
-        #   #   ignoreWatching = true;
-        #   #   ignoredActivities = [ "someActivity" ];
-        #   # };
-      };
-    };
-  };
+  #         #   hideAttachments.enable = true; # Enable a Vencord plugin
+  #       #   # ignoreActivities = { # Enable a plugin and set some options
+  #       #   #   enable = true;
+  #       #   #   ignorePlaying = true;
+  #       #   #   ignoreWatching = true;
+  #       #   #   ignoredActivities = [ "someActivity" ];
+  #       #   # };
+  #     };
+  #   };
+  # };
 }
