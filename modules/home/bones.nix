@@ -48,9 +48,8 @@
     antlr4_11
     forgejo-cli
     (python3.withPackages (
-      python-pkgs:
-      with python-pkgs;
-      [
+      python-pkgs: with python-pkgs; [
+
         pygments
         pyserial
         sympy
@@ -67,7 +66,7 @@
         # perSystem.self.problog
 
       ]
-      ++ inputs.cits3005.packages."${pkgs.stdenv.hostPlatform.system}".all_python
+      # ++ inputs.cits3005.packages."${pkgs.stdenv.hostPlatform.system}".all_python
     ))
     cmatrix
     clang
@@ -159,7 +158,7 @@
       enableDefaultConfig = false;
       settings =
         let
-          domain = "lab.mahoosively.gay";
+          domain = "mahoosively.gay";
           lab_domain = "lab.${domain}";
         in
         {

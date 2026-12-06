@@ -16,10 +16,10 @@
       url = "github:nixos/nixos-hardware/master";
     };
     agenix.url = "github:yaxitech/ragenix";
-    lollypops = {
-      url = "github:pinpox/lollypops";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # lollypops = {
+    #   url = "github:pinpox/lollypops";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
     agenix-rekey = {
       url = "github:oddlama/agenix-rekey";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -52,17 +52,17 @@
     spotifyBackend = {
       url = "github:Sebagabones/mySpotifyBackend";
     };
-    plasma-manager = {
-      url = "github:nix-community/plasma-manager";
-    };
-    mangowm = {
-      url = "github:mangowm/mango";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    noctalia = {
-      url = "github:noctalia-dev/noctalia/cachix";
-      # inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # plasma-manager = {
+    #   url = "github:nix-community/plasma-manager";
+    # };
+    # mangowm = {
+    #   url = "github:mangowm/mango";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
+    # noctalia = {
+    #   url = "github:noctalia-dev/noctalia/cachix";
+    #   # inputs.nixpkgs.follows = "nixpkgs";
+    # };
     thymis = {
       url = "github:Aquamonix/thymis";
       # url = "github:Sebagabones/thymis";
@@ -70,9 +70,9 @@
     emacs = {
       url = "github:nix-community/emacs-overlay";
     };
-    cits3005 = {
-      url = "git+https://codeberg.org/Sebagabones/CITS3005.nix";
-    };
+    # cits3005 = {
+    #   url = "git+https://codeberg.org/Sebagabones/CITS3005.nix";
+    # };
   };
 
   outputs =

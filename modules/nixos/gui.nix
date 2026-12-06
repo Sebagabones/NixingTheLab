@@ -7,9 +7,9 @@
 }:
 {
   imports = [
-    inputs.mangowm.nixosModules.mango
     flake.nixosModules.sway
-    inputs.xremap-flake.nixosModules.default
+    flake.nixosModules.xremap
+
     ./theming.nix
   ];
   environment.systemPackages = with pkgs; [
@@ -17,12 +17,7 @@
     nextdns
     openttd
   ];
-  nix.settings = {
-    extra-substituters = [ "https://noctalia.cachix.org" ];
-    extra-trusted-public-keys = [
-      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
-    ];
-  };
+
   nixpkgs.overlays = [ ];
   stylix = {
     # image = ../../assests/background.png;
@@ -48,11 +43,7 @@
       # askPassword = lib.mkForce "${pkgs.kdePackages.ksshaskpass.out}/bin/ksshaskpass";
       enableAskPassword = true;
     };
-    mango = {
-      # package =
-      enable = true;
-      addLoginEntry = true;
-    };
+
     foot = {
       enable = true;
       # theme = "tokyonight-night";
@@ -175,12 +166,11 @@
     # pulseaudio.enable = false;
     pipewire = {
       enable = true;
-      audio.enable = true;
-      alsa.enable = true;
-      alsa.support32Bit = true;
-      pulse.enable = true;
-      wireplumber.enable = true;
-      jack.enable = true;
+      # audio.enable = true;
+      # alsa.enable = true;
+      # alsa.support32Bit = true;
+      # pulse.enable = true;
+      # wireplumber.enable = true;
     };
 
     libinput.enable = true;
@@ -232,21 +222,6 @@
     #     # };
     #   };
     # };
-    xremap = {
-      # TODO: Look into setting up https://github.com/xremap/xremap/blob/master/example/emacs.yml
-      withWlroots = true;
-      enable = true;
-      config.modmap = [
-        {
-          name = "Global";
-          remap = {
-            "CapsLock" = "LeftCtrl";
-            # "LeftCtrl" = "CapsLock";
-            "Menu" = "Tab";
-          };
-        }
-      ];
-    };
   };
   networking = {
     # useDHCP = true;

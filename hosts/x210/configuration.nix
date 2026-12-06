@@ -151,7 +151,8 @@
     "sd_mod"
     "rtsx_usb_sdmmc"
   ];
-  boot.loader.systemd-boot.enable = true;
+  boot.loader.limine.enable = true;
+  # boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelModules = [
     "kvm_intel"

@@ -13,38 +13,32 @@
     # perSystem.spicetify-nix.homeManagerModulesfor.spicetify
     # flake.homeModules.gnome
     # flake.homeModules.plasma
-    ./mango.nix
+    # ./mango.nix
     # flake.homeModules.miracle-wm
     ./theming.nix
     flake.homeModules.spotify
     flake.homeModules.sway
-    inputs.nixcord.homeModules.nixcord
     flake.homeModules.emacs
-    inputs.xremap-flake.homeManagerModules.default
-  ];
+    flake.homeModules.librewolf
+    flake.homeModules.discord
+    flake.homeModules.xremap
 
-  # qt.platformTheme.name = lib.mkForce "adwaita";
-  # qt.platformTheme.name = lib.mkForce "kvantum";
-  # qt.style.name = lib.mkForce "kvantum";
+  ];
 
   catppuccin = {
     kvantum.enable = true;
-    vscode.profiles.default.enable = false;
   };
 
   stylix = {
     opacity = {
       terminal = 0.8;
-      applications = 0.8;
+      applications = 0.9;
     };
 
     targets = {
-      noctalia-shell.enable = true;
       qt.platform = "qtct";
-      nixcord.enable = false;
-      vscode = {
-        enable = false;
-      };
+      nixcord.enable = true;
+
       qt = {
         enable = true;
       };
@@ -60,13 +54,17 @@
         fonts.enable = true;
       };
       emacs.enable = false;
+      librewolf = {
+        profileNames = [ "default" ];
+        # firefoxGnomeTheme.enable = true;
+      };
       firefox = {
         profileNames = [ "default" ];
-        firefoxGnomeTheme.enable = true;
+        # firefoxGnomeTheme.enable = true;
       };
-      bemenu = {
-        enable = false;
-      };
+      # bemenu = {
+      #   enable = false;
+      # };
     };
   };
 
@@ -656,9 +654,9 @@
     };
   };
 
-  # Create auto tab discord config as a file that can be imported
+  # Create auto tab discard config as a file that can be imported
   # TODO: At some point add stylix support
-  home.file."${config.programs.firefox.configPath}/../auto-tab-discord.json" = {
+  home.file."${config.programs.firefox.configPath}/../auto-tab-discard.json" = {
     text = builtins.toJSON {
       "chrome.storage.local" = {
         "./plugins/blank/core.js" = true;
@@ -728,28 +726,28 @@
   programs.autorandr = {
     enable = true;
   };
-  programs.vscode = {
-    enable = true;
-
-    profiles.default = {
-      extensions = with pkgs.vscode-extensions; [
-        enkia.tokyo-night
-        tuttieee.emacs-mcx
-        ms-python.python
-        charliermarsh.ruff
-        mkhl.direnv
-        ms-azuretools.vscode-docker
-        ms-vscode-remote.remote-ssh
-      ];
-    };
-    profiles.default.userSettings = {
-      # ...
-      "workbench.colorTheme" = "Tokyo Night";
-    };
-  };
-  home.sessionVariables = {
-    NIXOS_OZONE_WL = "1";
-  }; # for VS-Code
+  # programs.vscode = {
+  #   enable = true;
+  #
+  #   profiles.default = {
+  #     extensions = with pkgs.vscode-extensions; [
+  #       enkia.tokyo-night
+  #       tuttieee.emacs-mcx
+  #       ms-python.python
+  #       charliermarsh.ruff
+  #       mkhl.direnv
+  #       ms-azuretools.vscode-docker
+  #       ms-vscode-remote.remote-ssh
+  #     ];
+  #   };
+  #   profiles.default.userSettings = {
+  #     # ...
+  #     "workbench.colorTheme" = "Tokyo Night";
+  #   };
+  # };
+  # home.sessionVariables = {
+  #   NIXOS_OZONE_WL = "1";
+  # }; # for VS-Code
 
   home.packages = with pkgs; [
     perSystem.self.easyeda-pro
@@ -796,22 +794,6 @@
   #   x11.enable = true;
   #   gtk.enable = true;
   # };
-  services = {
-    xremap = {
-      enable = true;
-      withWlroots = true;
-      # serviceMode = "system";
-      # userName = "bones";
-      config.modmap = [
-        {
-          name = "Global";
-          remap = {
-            "CapsLock" = "Ctrl";
-          }; # globally remap CapsLock to Ctrl
-        }
-      ];
-    };
-  };
 
   home.file."${config.xdg.configHome}/gtk-2.0/gtkrc".force = true;
   gtk = {
@@ -828,34 +810,4 @@
     };
     # gtk4.theme = null;
   };
-  # programs.nixcord = {
-  #   enable = true; # Enable Nixcord (It also installs Discord)
-  #   vesktop.enable = true; # Vesktop
-  #   # vencord.enable = true;
-  #   # dorion.enable = true; # Dorion
-  #   # quickCss = "some CSS"; # quickCSS file
-  #   config = {
-  #     transparent = true;
-  #     useQuickCss = true; # use out quickCSS
-  #     # themeLinks = [
-  #     #   # or use an online theme
-  #     #   "https://catppuccin.github.io/discord/dist/catppuccin-mocha-mauve.theme.css"
-
-  #       #      ];
-  #     frameless = true; # Set some Vencord options
-  #     plugins = {
-  #       userMessagesPronouns = {
-  #         enable = true;
-  #       };
-
-  #         #   hideAttachments.enable = true; # Enable a Vencord plugin
-  #       #   # ignoreActivities = { # Enable a plugin and set some options
-  #       #   #   enable = true;
-  #       #   #   ignorePlaying = true;
-  #       #   #   ignoreWatching = true;
-  #       #   #   ignoredActivities = [ "someActivity" ];
-  #       #   # };
-  #     };
-  #   };
-  # };
 }
