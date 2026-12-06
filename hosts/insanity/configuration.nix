@@ -70,7 +70,9 @@ in
   services.resolved.enable = false;
   # services.xrdp.enable = true;
   # services.xrdp.defaultWindowManager = "startplasma-wayland";
-  # networking.firewall.allowedTCPPorts = [ 3389 ];
+  networking.firewall.allowedTCPPorts = [ 3979 ];
+  networking.firewall.allowedUDPPorts = [ 3979 ];
+
   # environment.systemPackages = with pkgs; [ miracle-wm ];
   hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
   hardware.graphics = {
