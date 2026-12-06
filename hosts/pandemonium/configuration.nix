@@ -135,8 +135,8 @@ in
   hardware = {
     cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
     graphics = {
-      enable = true;
-      enable32Bit = true;
+      enable = false;
+      # enable32Bit = true;
     };
   };
 
