@@ -99,7 +99,10 @@ let
             inherit (pkgs) fetchFromGitHub;
             inherit (epkgs) melpaBuild;
           };
-
+          ox-moinmoin = pkgs.callPackage ./emacsPkgs/ox-moinmoin.nix {
+            inherit (pkgs) fetchFromGitHub;
+            inherit (epkgs) melpaBuild;
+          };
           # uniline
           # uniline = pkgs.ignoreCompilationError pkgs.callPackage ./emacsPkgs/uniline.nix {
           #   inherit (pkgs) fetchFromGitHub;
@@ -250,6 +253,11 @@ let
       tikz-qtree
       tikz-ext
       forest
+      carlito
+      polyglossia
+      doublestroke
+      luavlna
+      varwidth
     ]
   );
 in

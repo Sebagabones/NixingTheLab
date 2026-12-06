@@ -980,6 +980,10 @@
   (eval-after-load "org"
     '(require 'ox-gfm nil t)))
 
+(use-package ox-moinmoin
+  :ensure t
+  :init
+  (eval-after-load "org" '(require 'ox-moinmoin nil t)))
 ;; (use-package olivetti
 ;;   :ensure t
 ;;   :custom
