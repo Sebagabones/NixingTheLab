@@ -37,7 +37,7 @@
 
     targets = {
       qt.platform = "qtct";
-      nixcord.enable = true;
+      vesktop.enable = true;
 
       qt = {
         enable = true;

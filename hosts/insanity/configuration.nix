@@ -55,9 +55,7 @@ in
   };
 
   age.secrets = { };
-  # programs.xwayland.enable = true;
-  # programs.wayland.miracle-wm.enable = true;
-  # Packages
+
   networking = {
     useDHCP = lib.mkForce true;
     nameservers = [ "192.168.1.1" ];
@@ -68,12 +66,10 @@ in
     interfaces.enp6s0.wakeOnLan.enable = true;
   };
   services.resolved.enable = false;
-  # services.xrdp.enable = true;
-  # services.xrdp.defaultWindowManager = "startplasma-wayland";
+  # OpenTTD
   networking.firewall.allowedTCPPorts = [ 3979 ];
   networking.firewall.allowedUDPPorts = [ 3979 ];
 
-  # environment.systemPackages = with pkgs; [ miracle-wm ];
   hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
   hardware.graphics = {
     enable = true;
@@ -91,52 +87,18 @@ in
     openrgb-with-all-plugins
     protonup-qt
     wineWow64Packages.waylandFull
-    (pkgs.ffmpeg-headless.override {
-      withUnfree = true;
-      withAmf = true;
-    })
+    # (pkgs.ffmpeg.override {
+    #   withUnfree = true;
+    #   withAmf = true;
+    # })
   ];
 
-  # environment.pathsToLink =
-  #   [ "/libexec" ]; # links /libexec from derivations to /run/current-system/sw
-  # security.rtkit.enable = true;
-  # security.polkit.enable = true;
-  # services.dbus.enable = true;
-
-  # services.pulseaudio.enable = false;
-  # services.pipewire = {
-  #   enable = true;
-  #   audio.enable = true;
-  #   alsa.enable = true;
-  #   pulse.enable = true;
-  # };
-  # services.xserver = {
-  #   enable = true;
-  #   videoDrivers = [ "amd" ];
-  #   desktopManager = { xterm.enable = false; };
-  # };
-  # services.xserver.displayManager.gdm.enable = true;
   services.displayManager.gdm.autoSuspend = false;
-  # services.desktopManager.plasma6.enable = lib.mkForce true;
-  # services.xserver.desktopManager.gnome.enable = true;
+
   systemd.targets.sleep.enable = true;
   systemd.targets.suspend.enable = true;
   systemd.targets.hibernate.enable = true;
   systemd.targets.hybrid-sleep.enable = true;
-
-  # services.greetd = {
-  #   enable = true;
-  #   settings = {
-  #     default_session = {
-  #       command =
-  #         "${pkgs.greetd.tuigreet}/bin/tuigreet --time --cmd miracle-wm-session";
-  #       user = "greeter";
-  #     };
-  #   };
-  # };
-  # services.libinput.enable = true;
-
-  # lollypops.deployment.group = "Personal";
 
   stylix.enable = true;
 }
