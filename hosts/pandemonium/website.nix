@@ -55,7 +55,16 @@ in
   #         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPIQCZc54poJ8vqawd8TraNryQeJnvH1eLpIDgbiqymM";
   #     };
   #   };
-
+  users = {
+    users.nginx.extraGroups = [ "acme" ];
+    groups.sso = {
+      members = [
+        config.services.nginx.group
+        "nginx"
+        "kanidm"
+      ];
+    };
+  };
   security.acme = {
     acceptTerms = true;
     defaults = {
@@ -65,9 +74,12 @@ in
     };
     certs = {
       "${domain}" = {
+        group = "sso";
         extraDomainNames = [
           "cache.${domain}"
-          # "thymis-testing.${domain}"
+          # "auth.${domain}"
+          "sso.${domain}"
+          "thymis-testing.${domain}"
         ];
       };
     };
@@ -89,11 +101,13 @@ in
       server = "dynamicdns.park-your-domain.com";
       domains = [
         "mahoosively.gay"
+        "sso.mahoosively.gay" # NOTE: Handled in ./kanidm.nix
         "api.mahoosively.gay"
         "cache.mahoosively.gay"
         # "thymis-testing.mahoosively.gay" # TODO: remove once youve tested this out lol
         "lab.mahoosively.gay"
         "www.mahoosively.gay"
+        "webapp.mahoosively.gay"
       ];
       passwordFile = config.age.secrets.ddclient.path;
     };

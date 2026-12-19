@@ -1,10 +1,16 @@
-{ config, pkgs, ... }:
+{
+  config,
+  pkgs,
+
+  ...
+}:
 let
   # domain = import ./domain.nix;
   domain = import ./domain.nix;
   # domain = "mahoosively.gay";
   sso_domain = "sso.${domain}";
   inherit (config.security.acme.certs."${sso_domain}") directory;
+
 in
 {
   age.secrets = {
@@ -13,6 +19,15 @@ in
       # mode = "770";
       owner = "kanidm";
       group = "kanidm";
+    };
+    kanidm-oauth2-proxy-password = {
+      rekeyFile = ../../secrets/oauth2proxy.age;
+      generator.script = "alnum";
+      owner = "kanidm";
+      group = "oauth2-proxy-kanidm";
+    };
+    oauth2-cookie = {
+      rekeyFile = ../../secrets/oauth2proxycookie.age;
     };
   };
 
@@ -25,7 +40,12 @@ in
         "kanidm"
       ];
     };
+    groups.oauth2-proxy-kanidm.members = [
+      "kanidm"
+      "oauth2-proxy"
+    ];
   };
+  users.users.kanidm.extraGroups = [ "acme" ];
   security.acme.certs."${sso_domain}" = {
     domain = "${sso_domain}";
     webroot = "/var/lib/acme/${sso_domain}/acme-challenge/";
@@ -34,13 +54,15 @@ in
       "nginx.service"
       "kanidm.service"
     ];
-    server = "https://acme-v02.api.letsencrypt.org/directory";
+    # server = "https://acme-v02.api.letsencrypt.org/directory";
   };
   networking.firewall.allowedTCPPorts = [
     636
     8443
   ];
-
+  security.acme.certs."${domain}".reloadServices = [
+    "kanidm"
+  ];
   services.kanidm = {
     package = pkgs.kanidmWithSecretProvisioning_1_12;
 
@@ -71,6 +93,7 @@ in
       groups = {
         "test.admins" = { };
         "test.users" = { };
+        "oauth2-proxy.admins" = { };
       };
 
       persons = {
@@ -80,36 +103,108 @@ in
           groups = [
             "test.admins"
             "test.users"
+            "oauth2-proxy.admins"
           ];
         };
       };
 
-    };
+      systems = {
+        oauth2 = {
+          oauth2-proxy = {
+            # mostly borrowed from https://kanidm.github.io/kanidm/stable/integrations/oauth2/examples.html#oauth2-proxy
 
+            present = true;
+            displayName = "OAuth2Proxy";
+            originLanding = "https://thymis-testing.mahoosively.gay/";
+            originUrl = "https://auth.mahoosively.gay/oauth2/callback";
+
+            basicSecretFile = config.age.secrets.kanidm-oauth2-proxy-password.path;
+
+            scopeMaps."oauth2-proxy.admins" = [
+              "openid"
+              "email"
+            ];
+            claimMaps.groups = {
+              joinType = "array";
+              valuesByGroup = {
+                "oauth2-proxy.admins" = [ "admin" ];
+              };
+            };
+            # claimMaps = {
+            #   "oauth2-proxy_admin".joinType = "array";
+            # };
+          };
+        };
+      };
+    };
   };
 
-  services.nginx.virtualHosts."${sso_domain}" = {
+  services.nginx.virtualHosts."auth.${domain}" = {
     forceSSL = true;
-    # enableACME = true;
-    useACMEHost = "${sso_domain}";
+    useACMEHost = "auth.${domain}";
     locations = {
-      "/".extraConfig = ''
-        proxy_pass ${config.services.kanidm.provision.instanceUrl};
-        proxy_set_header Host $host;
-        proxy_redirect http:// https://;
-        proxy_http_version 1.1;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header Upgrade $http_upgrade;
-        proxy_set_header Connection $connection_upgrade;
-        proxy_pass_header X-KANIDM-OPID;
-          # header_up Host {host}
-          #header_up X-Real-IP {http.request.header.CF-Connecting-IP}
+      "/oauth2/" = {
+        proxyPass = config.services.oauth2-proxy.httpAddress;
+        proxyWebsockets = true;
+      };
+    };
+  };
 
-      '';
-      "/.well-known/".root = "/var/lib/acme/${sso_domain}/acme-challenge/";
+  services.oauth2-proxy = {
+    enable = true;
+    provider = "oidc";
+    scope = "openid email";
+    oidcIssuerUrl = "https://${sso_domain}/oauth2/openid/oauth2-proxy";
 
-      # "/.well-known/".root = webroot_location;
+    clientID = "oauth2-proxy";
+    clientSecretFile = config.age.secrets.kanidm-oauth2-proxy-password.path;
+    cookie.secretFile = config.age.secrets.oauth2-cookie.path;
+    email.domains = [ "*" ];
+
+    extraConfig = {
+      oidc-groups-claim = "groups";
+      # whitelist-domain = "${domain},auth.${domain},thymis-testing.${domain}";
+
+      # allowed-groups = [ "oauth2-proxy_admin" ];
+    };
+    # tls.enable = true;
+    nginx = {
+      domain = "auth.${domain}";
+      virtualHosts = {
+        "thymis-testing.${domain}" = {
+          allowed_groups = [
+            "admin"
+          ];
+        };
+      };
+    };
+  };
+
+  services.nginx.virtualHosts = {
+
+    "thymis-testing.${domain}" =
+      let
+        testPage = pkgs.writeTextDir "index.html" ''
+          <!doctype html>
+          <html>
+            <body><h1>It works</h1></body>
+          </html>
+        '';
+      in
+      {
+        forceSSL = true;
+        useACMEHost = "thymis-testing.${domain}";
+        locations."/".root = testPage;
+      };
+    "${sso_domain}" = {
+      forceSSL = true;
+      useACMEHost = "${sso_domain}";
+      locations = {
+
+        "/" = {
+          proxyPass = "https://[::1]:8443";
+        };
+      };
     };
   };
 
