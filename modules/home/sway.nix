@@ -6,7 +6,7 @@
   ...
 }:
 {
-  imports = [ inputs.nixcord.homeModules.nixcord ];
+
   programs.fuzzel.enable = true;
   wayland.windowManager.sway =
     let

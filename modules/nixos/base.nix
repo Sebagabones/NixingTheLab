@@ -297,7 +297,7 @@
   programs.nix-ld = {
     enable = true;
     libraries = with pkgs; [
-      libz
+      zlib
       libusb-compat-0_1
       # Add any missing dynamic libraries for unpackaged programs
 
