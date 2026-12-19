@@ -229,6 +229,8 @@ let
       xkeyval
       standalone
       luatex85
+      moderncv
+      qrcode
       pdflscape
       etoc
       titlesec
@@ -251,6 +253,9 @@ let
       logicproof
       nicematrix
       tikz-qtree
+      tikzmark
+      fontawesome6
+      academicons
       tikz-ext
       forest
       carlito
