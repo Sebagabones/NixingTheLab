@@ -20,14 +20,24 @@ in
       owner = "kanidm";
       group = "kanidm";
     };
-    kanidm-oauth2-proxy-password = {
+    kanidm-proxy-password = {
       rekeyFile = ../../secrets/oauth2proxy.age;
       generator.script = "alnum";
       owner = "kanidm";
-      group = "oauth2-proxy-kanidm";
+      group = "kanidm";
+    };
+    oauth2-proxy-password = {
+      # Same as kanidm-proxy-password
+      rekeyFile = ../../secrets/oauth2proxy.age;
+      generator.script = "alnum";
+      owner = "oauth2-proxy";
+      group = "oauth2-proxy";
     };
     oauth2-cookie = {
       rekeyFile = ../../secrets/oauth2proxycookie.age;
+      owner = "oauth2-proxy";
+      group = "oauth2-proxy";
+
     };
   };
 
@@ -115,10 +125,10 @@ in
 
             present = true;
             displayName = "OAuth2Proxy";
-            originLanding = "https://thymis-testing.mahoosively.gay/";
-            originUrl = "https://auth.mahoosively.gay/oauth2/callback";
+            originUrl = config.services.oauth2-proxy.redirectURL;
+            originLanding = "https://auth.${domain}";
 
-            basicSecretFile = config.age.secrets.kanidm-oauth2-proxy-password.path;
+            basicSecretFile = config.age.secrets.kanidm-proxy-password.path;
 
             scopeMaps."oauth2-proxy.admins" = [
               "openid"
@@ -140,17 +150,6 @@ in
     };
   };
 
-  services.nginx.virtualHosts."auth.${domain}" = {
-    forceSSL = true;
-    useACMEHost = "auth.${domain}";
-    locations = {
-      "/oauth2/" = {
-        proxyPass = config.services.oauth2-proxy.httpAddress;
-        proxyWebsockets = true;
-      };
-    };
-  };
-
   services.oauth2-proxy = {
     enable = true;
     provider = "oidc";
@@ -158,8 +157,11 @@ in
     oidcIssuerUrl = "https://${sso_domain}/oauth2/openid/oauth2-proxy";
     redirectURL = "https://auth.${domain}/oauth2/callback";
     clientID = "oauth2-proxy";
-    clientSecretFile = config.age.secrets.kanidm-oauth2-proxy-password.path;
-    cookie.secretFile = config.age.secrets.oauth2-cookie.path;
+    clientSecretFile = config.age.secrets.oauth2-proxy-password.path;
+    cookie = {
+      secretFile = config.age.secrets.oauth2-cookie.path;
+      domain = ".${domain}";
+    };
     email.domains = [ "*" ];
 
     extraConfig = {
@@ -207,7 +209,59 @@ in
         forceSSL = true;
         useACMEHost = "thymis-testing.${domain}";
         locations."/".root = testPage;
+        locations."@oauth2_signin" = {
+          extraConfig = ''
+            return 302 https://auth.${domain}/oauth2/start?rd=$scheme://$host$request_uri;
+          '';
+        };
       };
+
+    "auth.${domain}" = {
+      forceSSL = true;
+      useACMEHost = "auth.${domain}";
+      locations = {
+        "/oauth2/" = {
+          proxyPass = config.services.oauth2-proxy.httpAddress;
+          proxyWebsockets = true;
+          extraConfig = ''
+            proxy_set_header Host                    $host;
+            proxy_set_header X-Real-IP               $remote_addr;
+            proxy_set_header X-Scheme                $scheme;
+            proxy_set_header X-Auth-Request-Redirect $scheme://$host$request_uri;
+          '';
+        };
+
+        "/oauth2/auth" = {
+          extraConfig = ''
+            proxy_pass       http://127.0.0.1:4180;
+            proxy_set_header Host             $host;
+            proxy_set_header X-Real-IP        $remote_addr;
+            proxy_set_header X-Forwarded-Uri  $request_uri;
+            # nginx auth_request includes headers but not body
+            proxy_set_header Content-Length   "";
+            proxy_pass_request_body           off;
+          '';
+        };
+        "/" = {
+          extraConfig = ''
+            auth_request /oauth2/auth;
+            error_page 401 = @oauth2_signin;
+
+            # pass information via X-User and X-Email headers to backend,
+            # requires running with --set-xauthrequest flag
+            auth_request_set $user   $upstream_http_x_auth_request_user;
+            auth_request_set $email  $upstream_http_x_auth_request_email;
+            proxy_set_header X-User  $user;
+            proxy_set_header X-Email $email;
+
+            # if you enabled --pass-access-token, this will pass the token to the backend
+            auth_request_set $token  $upstream_http_x_auth_request_access_token;
+            proxy_set_header X-Access-Token $token;
+          '';
+        };
+      };
+    };
+
     "${sso_domain}" = {
       forceSSL = true;
       useACMEHost = "${sso_domain}";
