@@ -105,7 +105,7 @@
     drivers = with pkgs; [
       cups-filters
       cups-browsed
-      cups-brother-hl3150cdn
+      # cups-brother-hl3150cdn #TODO: Fix once build stops failing
     ];
   };
   services.mpd.startWhenNeeded = true;

@@ -68,6 +68,7 @@
       ]
       # ++ inputs.cits3005.packages."${pkgs.stdenv.hostPlatform.system}".all_python
     ))
+    perSystem.self.archey4
     cmatrix
     clang
     unzip
@@ -112,7 +113,7 @@
       };
     };
 
-    fastfetch.enable = true;
+    # fastfetch.enable = true;
 
     lazygit = {
       enable = true;
@@ -231,6 +232,7 @@
       shellAliases = {
         ll = "ls -l";
         update = "sudo nixos-rebuild switch";
+        fastfetch = ''echo "don't you mean archey?" && archey '';
       };
       history.size = 10000;
       sessionVariables = {

@@ -362,167 +362,166 @@ in
   # '';
   home.file = {
     ".emacs.d/early-init.el" = {
-      text = ''
-        ;;; early-init.el --- Early Init -*- lexical-binding: t; -*-
+      text = "";
+      # text = ''
+      #   ;;; early-init.el --- Early Init -*- lexical-binding: t; -*-
 
-        (defun ar/show-welcome-buffer ()
-          "Show *Welcome* buffer."
-          (with-current-buffer (get-buffer-create "*Welcome*")
-            (setq truncate-lines t)
-            (let* ((buffer-read-only nil)
-                   (image-path "~/NixingTheLab/assests/emacs.svg")
-                   (image (create-image image-path))
-                   (size (image-size image))
-                   (height (cdr size))
-                   (width (car size))
-                   (top-margin (floor (/ (- (window-height) height) 2)))
-                   (left-margin (floor (/ (- (window-width) width) 2))))
-              ;; --- body starts here ---
-              (erase-buffer)
-              (setq mode-line-format nil)
-              (goto-char (point-min))
-              (insert (make-string top-margin ?\n))
-              (insert (make-string left-margin ?\s))
-              (insert-image image)
-              (insert "\n\n\n")
-              (setq cursor-type nil)
-              (read-only-mode +1)
-              (switch-to-buffer (current-buffer))
-              (redisplay t)
-              (local-set-key (kbd "q") (lambda () (interactive) (kill-buffer (current-buffer)))))))
+      #        (defun ar/show-welcome-buffer ()
+      #     "Show *Welcome* buffer."
+      #     (with-current-buffer (get-buffer-create "*Welcome*")
+      #       (setq truncate-lines t)
+      #       (let* ((buffer-read-only nil)
+      #              (image-path "~/NixingTheLab/assests/emacs.svg")
+      #              (image (create-image image-path))
+      #              (size (image-size image))
+      #              (height (cdr size))
+      #              (width (car size))
+      #              (top-margin (floor (/ (- (window-height) height) 2)))
+      #              (left-margin (floor (/ (- (window-width) width) 2))))
+      #         ;; --- body starts here ---
+      #         (erase-buffer)
+      #         (setq mode-line-format nil)
+      #         (goto-char (point-min))
+      #         (insert (make-string top-margin ?\n))
+      #         (insert (make-string left-margin ?\s))
+      #         (insert-image image)
+      #         (insert "\n\n\n")
+      #         (setq cursor-type nil)
+      #         (read-only-mode +1)
+      #         (switch-to-buffer (current-buffer))
+      #         (redisplay t)
+      #         (local-set-key (kbd "q") (lambda () (interactive) (kill-buffer (current-buffer)))))))
 
+      #
 
+      #         (when (< (length command-line-args) 2)
+      #     (add-hook 'emacs-startup-hook
+      #               (lambda ()
+      #                 (when (display-graphic-p)
+      #                   (ar/show-welcome-buffer)))
+      #               -100))
 
-        (when (< (length command-line-args) 2)
-          (add-hook 'emacs-startup-hook
-                    (lambda ()
-                      (when (display-graphic-p)
-                        (ar/show-welcome-buffer)))
-                    -100))
+      #
+      #   (defun ar/show-welcome-buffer ()
+      #     "Show *Welcome* buffer."
+      #     (with-current-buffer (get-buffer-create "*Welcome*")
+      #       (setq truncate-lines t)
+      #       (let* ((buffer-read-only nil)
+      #              (image-path "~/NixingTheLab/assests/emacs.svg")
+      #              (image (create-image image-path))
+      #              (size (image-size image))
+      #              (height (cdr size))
+      #              (width (car size))
+      #              (top-margin (floor (/ (- (window-height) height) 2)))
+      #              (left-margin (floor (/ (- (window-width) width) 2))))
+      #         ;; --- body starts here ---
+      #         (erase-buffer)
+      #         (setq mode-line-format nil)
+      #         (goto-char (point-min))
+      #         (insert (make-string top-margin ?\n))
+      #         (insert (make-string left-margin ?\s))
+      #         (insert-image image)
+      #         (insert "\n\n\n")
+      #         (setq cursor-type nil)
+      #         (read-only-mode +1)
+      #         (switch-to-buffer (current-buffer))
+      #         (redisplay t)
+      #         (local-set-key (kbd "q") (lambda () (interactive) (kill-buffer (current-buffer)))))))
 
+      #
 
-        (defun ar/show-welcome-buffer ()
-          "Show *Welcome* buffer."
-          (with-current-buffer (get-buffer-create "*Welcome*")
-            (setq truncate-lines t)
-            (let* ((buffer-read-only nil)
-                   (image-path "~/NixingTheLab/assests/emacs.svg")
-                   (image (create-image image-path))
-                   (size (image-size image))
-                   (height (cdr size))
-                   (width (car size))
-                   (top-margin (floor (/ (- (window-height) height) 2)))
-                   (left-margin (floor (/ (- (window-width) width) 2))))
-              ;; --- body starts here ---
-              (erase-buffer)
-              (setq mode-line-format nil)
-              (goto-char (point-min))
-              (insert (make-string top-margin ?\n))
-              (insert (make-string left-margin ?\s))
-              (insert-image image)
-              (insert "\n\n\n")
-              (setq cursor-type nil)
-              (read-only-mode +1)
-              (switch-to-buffer (current-buffer))
-              (redisplay t)
-              (local-set-key (kbd "q") (lambda () (interactive) (kill-buffer (current-buffer)))))))
+      #         (when (< (length command-line-args) 2)
+      #     (add-hook 'emacs-startup-hook
+      #               (lambda ()
+      #                 (when (display-graphic-p)
+      #                   (ar/show-welcome-buffer)))
+      #               -100))
+      #   (setq gc-cons-threshold most-positive-fixnum)
+      #   (setq gc-cons-percentage 1.0)
+      #   (setq load-prefer-newer t)
+      #   (setq jka-compr-verbose nil)
+      #   (setq byte-compile-warnings nil
+      #         byte-compile-verbose nil)
 
+      #         (setq initial-scratch-message nil)
+      #   (setq inhibit-startup-screen t)
 
+      #        ;; Increase how much is read from processes in a single chunk
+      #   (setq read-process-output-max (* 2 1024 1024))  ; 1024kb
 
-        (when (< (length command-line-args) 2)
-          (add-hook 'emacs-startup-hook
-                    (lambda ()
-                      (when (display-graphic-p)
-                        (ar/show-welcome-buffer)))
-                    -100))
-        (setq gc-cons-threshold most-positive-fixnum)
-        (setq gc-cons-percentage 1.0)
-        (setq load-prefer-newer t)
-        (setq jka-compr-verbose nil)
-        (setq byte-compile-warnings nil
-              byte-compile-verbose nil)
+      #        (setq process-adaptive-read-buffering nil)
 
-        (setq initial-scratch-message nil)
-        (setq inhibit-startup-screen t)
+      #        ;; Don't ping things that look like domain names.
+      #   (setq ffap-machine-p-known 'reject)
 
-        ;; Increase how much is read from processes in a single chunk
-        (setq read-process-output-max (* 2 1024 1024))  ; 1024kb
+      #        (setq warning-minimum-level :error)
+      #   (setq warning-suppress-types '((lexical-binding)))
 
-        (setq process-adaptive-read-buffering nil)
+      #         ;; In PGTK, this timeout introduces latency. Reducing it from the default 0.1
+      #   ;; improves responsiveness of childframes and related packages.
+      #   (when (boundp 'pgtk-wait-for-event-timeout)
+      #     (setq pgtk-wait-for-event-timeout 0.001))
 
-        ;; Don't ping things that look like domain names.
-        (setq ffap-machine-p-known 'reject)
+      #         ;; Disable warnings from the legacy advice API. They aren't useful.
+      #   (setq ad-redefinition-action 'accept)
 
-        (setq warning-minimum-level :error)
-        (setq warning-suppress-types '((lexical-binding)))
+      #        ;;; Performance: Miscellaneous options
 
+      #        ;; Font compacting can be very resource-intensive, especially when rendering
+      #   ;; icon fonts on Windows. This will increase memory usage.
+      #   (setq inhibit-compacting-font-caches nil)
 
-        ;; In PGTK, this timeout introduces latency. Reducing it from the default 0.1
-        ;; improves responsiveness of childframes and related packages.
-        (when (boundp 'pgtk-wait-for-event-timeout)
-          (setq pgtk-wait-for-event-timeout 0.001))
+      #        (when (not noninteractive)
+      #     ;; Resizing the Emacs frame can be costly when changing the font. Disable this
+      #     ;; to improve startup times with fonts larger than the system default.
+      #     (setq frame-resize-pixelwise nil)
 
-        ;; Disable warnings from the legacy advice API. They aren't useful.
-        (setq ad-redefinition-action 'accept)
+      #           ;; Without this, Emacs will try to resize itself to a specific column size
+      #     (setq frame-inhibit-implied-resize nil)
 
-        ;;; Performance: Miscellaneous options
+      #           ;; A second, case-insensitive pass over `auto-mode-alist' is time wasted.
+      #     ;; No second pass of case-insensitive search over auto-mode-alist.
+      #     (setq auto-mode-case-fold nil)
 
-        ;; Font compacting can be very resource-intensive, especially when rendering
-        ;; icon fonts on Windows. This will increase memory usage.
-        (setq inhibit-compacting-font-caches nil)
+      #           ;; Reduce *Message* noise at startup. An empty scratch buffer (or the
+      #     ;; dashboard) is more than enough, and faster to display.
+      #     (setq inhibit-startup-screen t
+      #           inhibit-startup-echo-area-message user-login-name)
+      #     (setq initial-buffer-choice nil
+      #           inhibit-startup-buffer-menu t
+      #           inhibit-x-resources t)
 
-        (when (not noninteractive)
-          ;; Resizing the Emacs frame can be costly when changing the font. Disable this
-          ;; to improve startup times with fonts larger than the system default.
-          (setq frame-resize-pixelwise nil)
+      #           ;; Disable bidirectional text scanning for a modest performance boost.
+      #     (setq-default bidi-display-reordering 'left-to-right
+      #                   bidi-paragraph-direction 'left-to-right)
 
-          ;; Without this, Emacs will try to resize itself to a specific column size
-          (setq frame-inhibit-implied-resize nil)
+      #           ;; Give up some bidirectional functionality for slightly faster re-display.
+      #     (setq bidi-inhibit-bpa nil)
 
-          ;; A second, case-insensitive pass over `auto-mode-alist' is time wasted.
-          ;; No second pass of case-insensitive search over auto-mode-alist.
-          (setq auto-mode-case-fold nil)
+      #           ;; Remove "For information about GNU Emacs..." message at startup
+      #     (advice-add 'display-startup-echo-area-message :override #'ignore)
 
-          ;; Reduce *Message* noise at startup. An empty scratch buffer (or the
-          ;; dashboard) is more than enough, and faster to display.
-          (setq inhibit-startup-screen t
-                inhibit-startup-echo-area-message user-login-name)
-          (setq initial-buffer-choice nil
-                inhibit-startup-buffer-menu t
-                inhibit-x-resources t)
+      #           ;; Suppress the vanilla startup screen completely. We've disabled it with
+      #     ;; `inhibit-startup-screen', but it would still initialize anyway.
+      #     (advice-add 'display-startup-screen :override #'ignore)
 
-          ;; Disable bidirectional text scanning for a modest performance boost.
-          (setq-default bidi-display-reordering 'left-to-right
-                        bidi-paragraph-direction 'left-to-right)
+      #
+      #     ;; Unset command line options irrelevant to the current OS. These options
+      #     ;; are still processed by `command-line-1` but have no effect.
+      #     (unless (eq system-type 'darwin)
+      #       (setq command-line-ns-option-alist nil))
+      #     (unless (memq initial-window-system '(x pgtk))
+      #       (setq command-line-x-option-alist nil)))
 
-          ;; Give up some bidirectional functionality for slightly faster re-display.
-          (setq bidi-inhibit-bpa nil)
+      #         ;;; Security
+      #   (setq gnutls-verify-error t)  ; Prompts user if there are certificate issues
+      #   (setq tls-checktrust t)  ; Ensure SSL/TLS connections undergo trust verification
+      #   (setq gnutls-min-prime-bits 3072)  ; Stronger GnuTLS encryption
 
-          ;; Remove "For information about GNU Emacs..." message at startup
-          (advice-add 'display-startup-echo-area-message :override #'ignore)
+      #        ;; This results in a more compact output that emphasizes performance
+      #   (setq use-package-expand-minimally t)
 
-          ;; Suppress the vanilla startup screen completely. We've disabled it with
-          ;; `inhibit-startup-screen', but it would still initialize anyway.
-          (advice-add 'display-startup-screen :override #'ignore)
-
-
-          ;; Unset command line options irrelevant to the current OS. These options
-          ;; are still processed by `command-line-1` but have no effect.
-          (unless (eq system-type 'darwin)
-            (setq command-line-ns-option-alist nil))
-          (unless (memq initial-window-system '(x pgtk))
-            (setq command-line-x-option-alist nil)))
-
-        ;;; Security
-        (setq gnutls-verify-error t)  ; Prompts user if there are certificate issues
-        (setq tls-checktrust t)  ; Ensure SSL/TLS connections undergo trust verification
-        (setq gnutls-min-prime-bits 3072)  ; Stronger GnuTLS encryption
-
-        ;; This results in a more compact output that emphasizes performance
-        (setq use-package-expand-minimally t)
-
-
-      '';
+      #       '';
       executable = false;
     };
   };

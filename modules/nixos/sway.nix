@@ -2,16 +2,19 @@
   config,
   pkgs,
   lib,
+  perSystem,
   ...
 }:
 {
   environment.systemPackages = with pkgs; [
-    mako # Notification utility.
+    # mako # Notification utility.
     swappy # For screenshot
     wayfreeze
     slurp
     sway-contrib.grimshot
     pamixer
+    # waylock
+    # perSystem.self.syslock
   ];
 
   # Enable Sway.

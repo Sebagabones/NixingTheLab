@@ -3,13 +3,69 @@
   pkgs,
   lib,
   inputs,
+  flake,
   ...
 }:
 {
 
+  imports = [
+    flake.homeModules.mako
+    flake.homeModules.swaylock
+    flake.homeModules.bumblebee
+  ];
+  home.packages = with pkgs; [
+    libnotify
+    (bumblebee-status.override {
+      plugins = p: [
+        p.cpu
+        p.todo_org
+        p.nic
+        p.memory
+        p.battery
+        p.date
+        p.time
+      ];
+    })
+  ];
   programs.fuzzel.enable = true;
+  programs.i3bar-river.enable = true;
   wayland.windowManager.sway =
     let
+      volume-notify = pkgs.writeShellScript "volume-notify" ''
+        #!/bin/sh
+        # Stolen from https://github.com/emersion/mako/wiki/Volume-change-notification
+
+        # Get the volume level
+        volume=$(wpctl get-volume @DEFAULT_AUDIO_SINK@)
+
+        # Check for mute state
+        if [[ "$volume" = *"[MUTED]"* ]]; then
+        	text="Muted"
+        else
+        	text="Volume:"
+        fi
+
+        # Convert volume level to a percentage
+        volume=$(echo "$volume" | awk '{print $2}')
+        volume=$(echo "( $volume * 100 ) / 1" | ${lib.getExe pkgs.bc})
+
+        # Send notification
+        notify-send -t 500 -a 'volume-notify' -c "center" -h string:x-canonical-private-synchronous:volume -h int:value:$volume "''${text} ''${volume}%"
+      '';
+      brightness-notify = pkgs.writeShellScript "brightness-notify" ''
+        #!/bin/sh
+        # repurposed volume-notify
+
+        # Get the volume level
+        brightness_str=$(brightnessctl -c backlight --machine-readable )
+        IFS="," read -r backlight_name backlight current_raw current_percent total <<< $brightness_str
+
+        # get rid of % sign
+        brightness=$(echo "$current_percent" | sed 's/.\{1\}$//')
+
+        # Send notification
+        notify-send -t 500 -a 'brightness-notify' -c "center" -h string:x-canonical-private-synchronous:brightness -h int:value:$brightness "Brightness: ''${brightness}%"
+      '';
       powermenu = pkgs.writeShellScript "powermenu.sh" ''
         #!/bin/bash
 
@@ -29,7 +85,7 @@
 
         case $SELECTION in
             *"󰌾 Lock"*)
-                gtklock;;
+                swaylock;;
             *"󰤄 Suspend"*)
                 if confirm_action "Suspend"; then
                     systemctl suspend
@@ -55,7 +111,7 @@
     in
     {
       enable = true;
-      package = pkgs.swayfx;
+      # package = pkgs.swayfx;
       checkConfig = false;
       wrapperFeatures.gtk = true; # Fixes common issues with GTK 3 apps
       extraConfig = ''
@@ -65,10 +121,10 @@
         assign [app_id="discord"] workspace number 5
         assign [app_id="vesktop"] workspace number 5
 
-        animation_duration_ms = 0
+        # animation_duration_ms = 0
 
-        blur enable
-        blur_xray enable
+        # blur enable
+        # blur_xray enable
       '';
       config = rec {
         output = {
@@ -86,6 +142,25 @@
         gaps.inner = 2;
         gaps.outer = 0;
 
+        bars = [
+          {
+            position = "top";
+            trayOutput = "none";
+            # colors = { };
+            fonts = {
+              names = [ config.stylix.fonts.monospace.name ];
+              size = 9.0;
+            };
+            statusCommand = ''
+              bumblebee-status -m nic disk:root \
+              cpu memory battery datetime \
+              -p nic.states="^down" battery.showpowerconsumption=True root.path=/ datetime.format="%Y-%m-%dT%H:%M:%S%z" \
+              -t stylix
+
+            '';
+          }
+        ];
+
         keybindings =
           let
             modifier = config.wayland.windowManager.sway.config.modifier;
@@ -99,24 +174,31 @@
             "${modifier}+q" = "kill";
             "${modifier}+Return" = "exec foot, workspace 1";
             "${modifier}+w" = "exec librewolf, workspace 2";
+            "${modifier}+Alt+L" = "exec swaylock";
             # Player
             "XF86AudioPlay" = "exec playerctl play-pause";
             "XF86AudioNext" = "exec playerctl next";
             "XF86AudioPrev" = "exec playerctl previous";
-
+            "XF86AudioRaiseVolume" = "exec pamixer -i 5 && ${volume-notify}";
+            "XF86AudioLowerVolume" = "exec pamixer -d 5 && ${volume-notify}";
+            "XF86AudioMute" = "exec pamixer -t &&  ${volume-notify}";
             # Backlight
-            "XF86MonBrightnessUp" = "exec brightnessctl -c backlight set +5%";
-            "XF86MonBrightnessDown" = "exec brightnessctl -c backlight set 5%-";
+            "XF86MonBrightnessUp" = "exec brightnessctl -c backlight set +5% && ${brightness-notify}";
+            "XF86MonBrightnessDown" = "exec brightnessctl -c backlight set 5%- && ${brightness-notify}";
 
           };
         input = {
           "type:touchpad" = {
             # Enables or disables tap for specified input device.
             tap = "enabled";
+            # tap with 1 finger = left click, 2 fingers = right click, 3 fingers = middle click
+            tap_button_map = "lrm";
             # Enables or disables natural (inverted) scrolling for the specified input device.
             natural_scroll = "enabled";
             # Enables or disables disable-while-typing for the specified input device.
             dwt = "enabled";
+            # disable (touchpad) while track pointing
+            dwtp = "enabled";
           };
         };
         # startup = [

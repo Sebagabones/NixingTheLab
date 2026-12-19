@@ -28,6 +28,5 @@ pkgs.python3Packages.buildPythonPackage (finalAttrs: {
     description = "ProbLog is a Probabilistic Logic Programming Language for logic programs with probabilities.";
     homepage = "https://dtai.cs.kuleuven.be/problog/";
     license = pkgs.lib.licenses.mit;
-
   };
 })
