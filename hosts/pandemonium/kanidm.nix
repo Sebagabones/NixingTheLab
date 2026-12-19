@@ -123,6 +123,7 @@ in
             scopeMaps."oauth2-proxy.admins" = [
               "openid"
               "email"
+              "groups"
             ];
             claimMaps.groups = {
               joinType = "array";
@@ -153,9 +154,9 @@ in
   services.oauth2-proxy = {
     enable = true;
     provider = "oidc";
-    scope = "openid email";
+    scope = "openid email groups";
     oidcIssuerUrl = "https://${sso_domain}/oauth2/openid/oauth2-proxy";
-
+    redirectURL = "https://auth.${domain}/oauth2/callback";
     clientID = "oauth2-proxy";
     clientSecretFile = config.age.secrets.kanidm-oauth2-proxy-password.path;
     cookie.secretFile = config.age.secrets.oauth2-cookie.path;
@@ -164,9 +165,20 @@ in
     extraConfig = {
       oidc-groups-claim = "groups";
       # whitelist-domain = "${domain},auth.${domain},thymis-testing.${domain}";
+      whitelist-domain = [
+        ".${domain}"
 
+      ];
+      code-challenge-method = "S256";
       # allowed-groups = [ "oauth2-proxy_admin" ];
     };
+    setXauthrequest = true;
+    passAccessToken = true;
+    reverseProxy = true;
+    trustedProxyIP = [
+      "127.0.0.0/8"
+      "::1/128"
+    ];
     # tls.enable = true;
     nginx = {
       domain = "auth.${domain}";
