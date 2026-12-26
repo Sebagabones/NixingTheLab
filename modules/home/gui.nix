@@ -766,7 +766,7 @@
     mpv
     # For ELEC3020:
     jre8 # For RETRO
-    platformio
+    # platformio
     esptool
     # End ELEC3020
     # kdePackages.dolphin
@@ -774,13 +774,13 @@
     scribus
     povray
     # openscad-unstable
-    prusa-slicer
+    # prusa-slicer
     # bitwarden-desktop
     impression
     localsend
     kicad
     kicadAddons.kikit
-    interactive-html-bom
+    # interactive-html-bom
     easyeda2kicad # https://github.com/uPesy/easyeda2kicad.py#-usage
     seahorse
     protege-distribution

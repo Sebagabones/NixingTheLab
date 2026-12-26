@@ -298,7 +298,7 @@ in
     go
     gotools
     go-tools
-    ccls
+    # ccls # TODO: Re add when it works
     ruff
     ty
     imagemagick
@@ -308,7 +308,7 @@ in
     waypipe
     prettier
     (inkscape-with-extensions.override {
-      inkscapeExtensions = with inkscape-extensions; [ textext ];
+      inkscapeExtensions = with inkscape-extensions; [ ];
     })
     pdf2svg
     d2
@@ -328,7 +328,7 @@ in
     # (p: [
     #   p.tree-sitter-d2
     # ])
-
+    # ltex-ls-plus
     #lean4
     #leanPackages.Cli
     # swi-prolog-gui

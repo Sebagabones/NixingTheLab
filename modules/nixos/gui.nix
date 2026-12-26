@@ -15,7 +15,7 @@
   environment.systemPackages = with pkgs; [
     # pinentry-gnome3
     nextdns
-    openttd
+    # openttd
   ];
 
   nixpkgs.overlays = [ ];

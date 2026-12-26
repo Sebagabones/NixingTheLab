@@ -32,9 +32,9 @@
         "browser.contentblocking.category" = "standard"; # not strict because it conflicts with adnauseam
         "layout.css.visited_links_enabled" = false;
 
-        "signon.rememberSignons" = false;
-        "extensions.formautofill.addresses.enabled" = false;
-        "extensions.formautofill.creditCards.enabled" = false;
+        "signon.rememberSignons" = true;
+        "extensions.formautofill.addresses.enabled" = true;
+        "extensions.formautofill.creditCards.enabled" = true;
 
         "sidebar.verticalTabs" = true;
         "sidebar.revamp" = true;

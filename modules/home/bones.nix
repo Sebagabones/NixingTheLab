@@ -85,7 +85,7 @@
     ruff
     gh
     cmake
-    fastmod
+    # fastmod
     sops
     age
     bitwarden-cli

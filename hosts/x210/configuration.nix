@@ -112,6 +112,10 @@
   services.openssh.startWhenNeeded = true;
   services.system76-scheduler.enable = true;
 
+  services.guix = {
+    enable = true;
+
+  };
   # If sleep breaks, this will eb why
   # systemd.sleep.settings.Sleep = {
   #

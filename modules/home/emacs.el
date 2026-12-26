@@ -2747,6 +2747,9 @@ _p_rev       _u_pper              _=_: upper/lower       _r_esolve
   (yas-global-mode 1))
 
 
+
+;; (use-package lsp-ltex-plus
+;;   :ensure t)
 ;; (use-package snippets
 ;;   :ensure t
 ;;   )
